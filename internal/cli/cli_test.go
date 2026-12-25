@@ -104,6 +104,7 @@ func TestRejectOutputInsideSources(t *testing.T) {
 func TestRejectTemporaryDirectoryInsideSources(t *testing.T) {
 	source := t.TempDir()
 	t.Setenv("TMPDIR", source)
+	t.Setenv("TMP", source)
 	if err := rejectTemporaryDirectoryInsideSources([]string{source}); err == nil || !strings.Contains(err.Error(), "protected source") {
 		t.Fatalf("temporary directory error = %v", err)
 	}
