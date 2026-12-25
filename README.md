@@ -6,11 +6,13 @@ Inspect and export historical Prometheus metrics and Loki logs from restored cop
 
 ## Build from source
 
-From this repository, use Go 1.26.10 or later.
+From this repository, use Go 1.26.10 or later. `make build` builds the executable
+in `bin/`. The examples below use the equivalent direct Go build.
 
 ```sh
 go build -o zbpm ./cmd/zbpm
 ./zbpm --help
+./zbpm --version
 ```
 
 ## Export an archive
@@ -53,4 +55,17 @@ Discovery prints an index summary to stdout. Export decodes the chunks, writes N
 
 This version covers offline discovery and export. Import into BetterPulse and rollback are pending. Grafana dashboard and alert conversion is tracked separately in BetterPulse.
 
-Source code is licensed under [AGPLv3](LICENSE). Binary and container releases are pending.
+Source code is licensed under [AGPLv3](LICENSE). ZBPM links Loki’s native snapshot
+reader to decode shipped chunks offline.
+
+## Build release packages
+
+Run `make check` for the local checks and `make package VERSION=v0.1.0` to build
+release archives without publishing them. The archives cover Linux, macOS, and
+Windows on AMD64 and ARM64. They include the executable, the license, and the
+READMEs. Verify them with `(cd dist && shasum -a 256 -c checksums.txt)`.
+
+The tagged release workflow publishes the archives to
+[GitHub Releases](https://github.com/zsoftly/zbpm/releases) and publishes a Linux
+AMD64 and ARM64 image to `ghcr.io/zsoftly/zbpm`. The first release is pending
+review of the dependency notices.

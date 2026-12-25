@@ -6,11 +6,14 @@ Inspectez et exportez l’historique des métriques Prometheus et des journaux L
 
 ## Compiler à partir du code source
 
-Dans ce dépôt, utilisez Go 1.26.10 ou une version ultérieure.
+Dans ce dépôt, utilisez Go 1.26.10 ou une version ultérieure. `make build` place
+l’exécutable dans `bin/`. Les exemples ci-dessous utilisent la commande Go
+équivalente.
 
 ```sh
 go build -o zbpm ./cmd/zbpm
 ./zbpm --help
+./zbpm --version
 ```
 
 ## Exporter une archive
@@ -53,4 +56,18 @@ La découverte affiche un résumé des index sur la sortie standard. L’export 
 
 Cette version couvre la découverte et l’export hors ligne. L’import vers BetterPulse et le retour arrière restent à faire. La conversion des tableaux de bord et des alertes Grafana est suivie séparément dans BetterPulse.
 
-Le code source est sous licence [AGPLv3](LICENSE). Les versions binaires et les images de conteneur restent à publier.
+Le code source est sous licence [AGPLv3](LICENSE). ZBPM lie le lecteur natif
+d’instantanés de Loki pour décoder les chunks hors ligne.
+
+## Préparer les archives de distribution
+
+Exécutez `make check` pour les vérifications locales et
+`make package VERSION=v0.1.0` pour produire les archives sans les publier. Les
+archives couvrent Linux, macOS et Windows sur AMD64 et ARM64. Elles contiennent
+l’exécutable, la licence et les fichiers README. Vérifiez les archives avec
+`(cd dist && shasum -a 256 -c checksums.txt)`.
+
+Le flux de publication déclenché par une étiquette publie les archives sur
+[GitHub Releases](https://github.com/zsoftly/zbpm/releases) et une image Linux
+AMD64 et ARM64 dans `ghcr.io/zsoftly/zbpm`. La première version attend la
+révision des avis de licence des dépendances.
