@@ -69,5 +69,6 @@ l’exécutable, la licence et les fichiers README. Vérifiez les archives avec
 
 Le flux de publication déclenché par une étiquette publie les archives sur
 [GitHub Releases](https://github.com/zsoftly/zbpm/releases) et une image Linux
-AMD64 et ARM64 dans `ghcr.io/zsoftly/zbpm`. La première version attend la
-révision des avis de licence des dépendances.
+AMD64 et ARM64 dans `ghcr.io/zsoftly/zbpm`. La distribution inclut une archive
+du code source avec les dépendances Go dans le répertoire `vendor/`. Les
+exécutables et l’image contiennent les avis de licence des dépendances.

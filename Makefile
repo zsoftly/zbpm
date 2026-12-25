@@ -36,7 +36,8 @@ lint:
 check: fmt-check lint test
 
 package:
-	VERSION="$(VERSION)" DIST_DIR="$(DIST_DIR)" NOTICES_DIR="$(NOTICES_DIR)" scripts/package-release.sh
+	VERSION="$(VERSION)" DIST_DIR="$(DIST_DIR)" NOTICES_DIR="$(NOTICES_DIR)" \
+		SOURCE_ARCHIVE="$(SOURCE_ARCHIVE)" scripts/package-release.sh
 
 clean:
 	rm -rf bin dist

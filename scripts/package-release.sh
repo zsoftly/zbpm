@@ -8,6 +8,7 @@ readonly project_root
 readonly version="${VERSION:-}"
 dist_dir="${DIST_DIR:-${project_root}/dist}"
 notices_dir="${NOTICES_DIR:-}"
+readonly source_archive="${SOURCE_ARCHIVE:-}"
 
 if [[ "${dist_dir}" != /* ]]; then
   dist_dir="${project_root}/${dist_dir}"
@@ -36,6 +37,11 @@ fi
 
 if [[ -n "${notices_dir}" && ! -d "${notices_dir}" ]]; then
   echo "NOTICES_DIR must be an existing directory: ${notices_dir}" >&2
+  exit 1
+fi
+
+if [[ -n "${source_archive}" && ! -s "${source_archive}" ]]; then
+  echo "SOURCE_ARCHIVE must be an existing, non-empty archive: ${source_archive}" >&2
   exit 1
 fi
 
@@ -94,6 +100,10 @@ for goos in linux darwin windows; do
     package_one "${goos}" "${goarch}"
   done
 done
+
+if [[ -n "${source_archive}" ]]; then
+  cp "${source_archive}" "${dist_dir}/${binary_name}_${version#v}_source.tar.gz"
+fi
 
 (
   cd "${dist_dir}"

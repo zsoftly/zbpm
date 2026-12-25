@@ -67,5 +67,6 @@ READMEs. Verify them with `(cd dist && shasum -a 256 -c checksums.txt)`.
 
 The tagged release workflow publishes the archives to
 [GitHub Releases](https://github.com/zsoftly/zbpm/releases) and publishes a Linux
-AMD64 and ARM64 image to `ghcr.io/zsoftly/zbpm`. The first release is pending
-review of the dependency notices.
+AMD64 and ARM64 image to `ghcr.io/zsoftly/zbpm`. The release includes a source
+archive with the vendored dependencies. The binaries and image include the
+third-party license notices.
