@@ -1,0 +1,15 @@
+.git/
+.github/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+**/fixtures/
+**/testdata/
+**/*_test.go
+coverage.out
+bin/
+dist/
+tmp/
