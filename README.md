@@ -1,19 +1,28 @@
-# ZBPM · ZSoftly BetterPulse Migrate
+# ZSoftly BetterPulse Migrate
 
 [Français (Canada)](README.fr-CA.md)
 
-Inspect and export historical Prometheus metrics and Loki logs from restored copies. ZBPM runs as a single Go CLI on your machine and writes local files. It needs no running Prometheus, Loki, or BetterPulse service for these commands.
+ZSoftly BetterPulse Migrate (ZBPM) inspects and exports historical Prometheus
+metrics and Loki logs from restored copies. The `zbpm` command runs locally
+without a running Prometheus, Loki, or BetterPulse service.
 
-## Build from source
+## Install
 
-From this repository, use Go 1.26.10 or later. `make build` builds the executable
-in `bin/`. The examples below use the equivalent direct Go build.
+Download the archive for your operating system and CPU from
+[GitHub Releases](https://github.com/zsoftly/zbpm/releases). Compare its SHA-256
+hash with the corresponding entry in `checksums.txt`. Extract `zbpm` on Linux
+or macOS, or `zbpm.exe` on Windows, and put it in a directory on your `PATH`.
 
 ```sh
-go build -o zbpm ./cmd/zbpm
-./zbpm --help
-./zbpm --version
+zbpm --version
+zbpm --help
 ```
+
+### Install from source
+
+In this repository, run `go install ./cmd/zbpm` with Go 1.26.10 or later. Add
+your Go binary directory to `PATH` if needed. It defaults to `bin` under the
+directory reported by `go env GOPATH`, or uses `GOBIN` if you set it.
 
 ## Export an archive
 
@@ -28,10 +37,10 @@ mkdir -p ./exports
 Point `--root` at a directory containing compacted TSDB blocks. Start with `discover` to write a JSON inventory and check the available blocks and time bounds.
 
 ```sh
-./zbpm prometheus discover --root /restore/prometheus \
+zbpm prometheus discover --root /restore/prometheus \
   --manifest ./exports/prometheus-inventory.json
 
-./zbpm prometheus export --root /restore/prometheus \
+zbpm prometheus export --root /restore/prometheus \
   --manifest ./exports/prometheus-manifest.json \
   --output ./exports/prometheus.ndjson
 ```
@@ -43,9 +52,9 @@ The export preserves timestamps, labels, sample bits, and chunk metadata. Keep t
 Point `--source` at a restored Loki v13 filesystem archive with its shipped TSDB indexes and chunk files. Replace `tenant-id` with the tenant for a single-tenant index.
 
 ```sh
-./zbpm loki discover --source /restore/loki --tenant tenant-id
+zbpm loki discover --source /restore/loki --tenant tenant-id
 
-./zbpm loki export --source /restore/loki --tenant tenant-id \
+zbpm loki export --source /restore/loki --tenant tenant-id \
   --output ./exports/loki.ndjson
 ```
 
