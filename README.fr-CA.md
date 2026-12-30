@@ -1,20 +1,31 @@
-# ZBPM · ZSoftly BetterPulse Migrate
+# ZSoftly BetterPulse Migrate
 
 [English](README.md)
 
-Inspectez et exportez l’historique des métriques Prometheus et des journaux Loki à partir de copies restaurées. ZBPM est un outil Go en ligne de commande qui produit des fichiers locaux. Ces commandes fonctionnent sans service Prometheus, Loki ou BetterPulse actif.
+ZSoftly BetterPulse Migrate (ZBPM) inspecte et exporte l’historique des
+métriques Prometheus et des journaux Loki à partir de copies restaurées.
+La commande `zbpm` fonctionne localement sans service Prometheus, Loki ou
+BetterPulse actif.
 
-## Compiler à partir du code source
+## Installer
 
-Dans ce dépôt, utilisez Go 1.26.10 ou une version ultérieure. `make build` place
-l’exécutable dans `bin/`. Les exemples ci-dessous utilisent la commande Go
-équivalente.
+Téléchargez l’archive pour votre système et votre processeur depuis
+[GitHub Releases](https://github.com/zsoftly/zbpm/releases). Comparez sa somme
+SHA-256 à l’entrée correspondante dans `checksums.txt`. Extrayez `zbpm` sous
+Linux ou macOS, ou `zbpm.exe` sous Windows, puis placez l’exécutable dans un
+répertoire de votre `PATH`.
 
 ```sh
-go build -o zbpm ./cmd/zbpm
-./zbpm --help
-./zbpm --version
+zbpm --version
+zbpm --help
 ```
+
+### Installer à partir du code source
+
+Dans ce dépôt, exécutez `go install ./cmd/zbpm` avec Go 1.26.10 ou une version
+ultérieure. Ajoutez au besoin le répertoire des exécutables Go à votre `PATH`.
+Par défaut, Go utilise le sous-répertoire `bin` du chemin indiqué par
+`go env GOPATH`. Si vous définissez `GOBIN`, Go utilise ce répertoire.
 
 ## Exporter une archive
 
@@ -29,10 +40,10 @@ mkdir -p ./exports
 Indiquez un répertoire contenant des blocs TSDB compactés avec `--root`. Lancez d’abord `discover` pour produire un inventaire JSON et vérifier les blocs disponibles et leurs bornes temporelles.
 
 ```sh
-./zbpm prometheus discover --root /restore/prometheus \
+zbpm prometheus discover --root /restore/prometheus \
   --manifest ./exports/prometheus-inventory.json
 
-./zbpm prometheus export --root /restore/prometheus \
+zbpm prometheus export --root /restore/prometheus \
   --manifest ./exports/prometheus-manifest.json \
   --output ./exports/prometheus.ndjson
 ```
@@ -44,9 +55,9 @@ L’export préserve les horodatages, les étiquettes, les bits des échantillon
 Avec `--source`, indiquez une archive Loki v13 restaurée sur le système de fichiers avec ses index TSDB et ses fichiers de chunks. Remplacez `tenant-id` par l’identifiant du locataire pour un index à locataire unique.
 
 ```sh
-./zbpm loki discover --source /restore/loki --tenant tenant-id
+zbpm loki discover --source /restore/loki --tenant tenant-id
 
-./zbpm loki export --source /restore/loki --tenant tenant-id \
+zbpm loki export --source /restore/loki --tenant tenant-id \
   --output ./exports/loki.ndjson
 ```
 
